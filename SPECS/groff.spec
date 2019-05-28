@@ -25,7 +25,7 @@ Requires: coreutils, /sbin/install-info, groff-base = %{version}-%{release}
 Requires(post): info
 Requires(preun): info
 BuildRequires: gcc, gcc-c++
-BuildRequires: byacc
+BuildRequires: bison 
 BuildRequires: git, netpbm-progs, perl-generators, psutils, ghostscript
 Provides: nroff-i18n = %{version}-%{release}
 Provides: bundled(gnulib)
@@ -430,6 +430,9 @@ fi
 %doc %{_pkgdocdir}/pdf/
 
 %changelog
+* Tue May 28 2019 Johnny Hughes <johnny@centos.org>
+- Replace byacc buildrequire with bison
+
 * Wed Dec 05 2018 Nikola Forró <nforro@redhat.com> - 1.22.3-18
 - Fix also SHELLCHECK_WARNING
   related: #1602530
