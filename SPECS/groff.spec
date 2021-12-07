@@ -3,7 +3,7 @@
 Summary: A document formatting system
 Name: groff
 Version: 1.22.4
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv3+ and GFDL and BSD and MIT
 URL: http://www.gnu.org/software/groff/
 Source: ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -17,6 +17,9 @@ Patch2: 0003-various-security-fixes.patch
 Patch3: 0004-don-t-use-usr-bin-env-in-shebang.patch
 # allow to specify custom docdir
 Patch4: 0005-do-not-overwrite-docdir.patch
+# resolves: #1938735
+Patch5: 0006-xtotroff-Avoid-overrunning-buffer-write.patch
+Patch6: 0007-grohtml-Avoid-deallocation-of-static-strings.patch
 
 Requires: coreutils, groff-base = %{version}-%{release}
 
@@ -477,6 +480,10 @@ fi
 %doc %{_pkgdocdir}/pdf/
 
 %changelog
+* Mon Oct 11 2021 Nikola Forró <nforro@redhat.com> - 1.22.4-10
+- Fix several important Covscan defects
+  resolves: #1938735
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.22.4-9
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
